@@ -70,8 +70,8 @@ void setup() {
   setupServoPin(SERVO1_PIN, 0);
   setupServoPin(SERVO2_PIN, 1);
 
-  // Pastikan katup servo pakan tertutup rapat (0 derajat) saat awal booting
-  moveServo(SERVO1_PIN, 0, 0, 100, true);
+  // Pastikan katup servo pakan pada posisi standby (45 derajat) saat awal booting
+  moveServo(SERVO1_PIN, 0, 45, 100, true);
 
   // Pulihkan posisi katup buih filter sesuai persentase tersimpan
   Serial.println("--- Memulihkan Posisi Katup Buih Filter ---");
