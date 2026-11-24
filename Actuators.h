@@ -50,12 +50,12 @@ String getPortionName(int mode) {
 void setFeedPortion(int mode) {
   feedPortionMode = mode;
   if (feedPortionMode == 1) {
-    feedOpenDurationMs = 180;
+    feedOpenDurationMs = 100;
   } else if (feedPortionMode == 2) {
-    feedOpenDurationMs = 350;
+    feedOpenDurationMs = 200;
   } else {
     feedPortionMode = 3;
-    feedOpenDurationMs = 500;
+    feedOpenDurationMs = 300;
   }
   pref.putInt("f_por", feedPortionMode);
 }
