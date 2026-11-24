@@ -130,6 +130,8 @@ Aquascape/
 | `/warna` | Memilih mode warna lampu (pilihan 1, 2, atau 3 via tombol). |
 | `/set_lampu` | Mengatur jadwal nyala lampu secara interaktif (pilihan jam 24 jam langkah demi langkah). |
 | `/set_pakan` | Mengatur jadwal makan ikan secara interaktif (pilihan jam 24 jam langkah demi langkah). |
+| `/auto_lamp` | Toggle aktif/nonaktif jadwal lampu otomatis (bisa juga `/auto_lamp on` atau `off`). |
+| `/auto_pakan` | Toggle aktif/nonaktif jadwal pakan otomatis (bisa juga `/auto_pakan on` atau `off`). |
 | `/batal` | Membatalkan permintaan konfirmasi aktif. |
 | `/help` | Menampilkan menu bantuan dan papan tombol kontrol. |
 

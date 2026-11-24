@@ -350,6 +350,8 @@ void sendHelpMenu(String chatId) {
   msg += "• `/lampu_on` / `/lampu_off` - Nyalakan / matikan lampu\n";
   msg += "• `/warna` - Pilih warna lampu (1, 2, atau 3)\n\n";
   msg += "🗓️ *Pengaturan Jadwal:*\n";
+  msg += "• `/auto_lamp` - Toggle on/off jadwal lampu otomatis\n";
+  msg += "• `/auto_pakan` - Toggle on/off jadwal pakan otomatis\n";
   msg += "• `/set_lampu` - Atur jadwal nyala lampu\n";
   msg += "• `/set_pakan` - Atur jadwal makan ikan\n";
   msg += "• `/reset_pakan` - Reset hitungan pakan hari ini\n";
@@ -611,6 +613,7 @@ void handleTelegramMessages(int totalMessages) {
       statusMsg += "🫧 Buih Filter: *" + String(bubbleLevel) + "%*\n\n";
 
       statusMsg += "🍽️ *Pemberian Pakan:*\n";
+      statusMsg += "• Otomasi Jadwal: *" + String(autoFeedEnabled ? "Aktif ✅" : "Nonaktif (Dijeda) ⏸️") + "*\n";
       statusMsg += "• Hari ini: " + String(feedCountToday) + " dari " + String(maxFeedPerDay) + " kali";
       if (lastFedTime != "--:--") {
         statusMsg += " (Terakhir: `" + lastFedTime + " WIB`)\n";
@@ -621,10 +624,37 @@ void handleTelegramMessages(int totalMessages) {
       statusMsg += "• Jadwal: " + formatFeedScheduleList() + "\n\n";
 
       statusMsg += "💡 *Jadwal Lampu:*\n";
+      statusMsg += "• Otomasi Jadwal: *" + String(autoLampEnabled ? "Aktif ✅" : "Nonaktif (Dijeda) ⏸️") + "*\n";
       statusMsg += formatLampSessionList();
       statusMsg += "• Durasi Lampu Hari Ini: " + String(lampOnMinutesToday / 60) + " jam " + String(lampOnMinutesToday % 60) + " menit (Maks. 8 jam)\n";
 
       bot.sendMessageWithReplyKeyboard(chatId, statusMsg, "Markdown", MAIN_KEYBOARD_JSON, true, false, false);
+    } else if (text == "/auto_lamp" || text.startsWith("/auto_lamp ") || text == "/auto_lamp_on" || text == "/auto_lamp_off") {
+      if (text == "/auto_lamp_on" || text == "/auto_lamp on") {
+        autoLampEnabled = true;
+      } else if (text == "/auto_lamp_off" || text == "/auto_lamp off") {
+        autoLampEnabled = false;
+      } else {
+        autoLampEnabled = !autoLampEnabled;
+      }
+      pref.putBool("auto_lamp", autoLampEnabled);
+      String resp = autoLampEnabled
+        ? "⏰ Jadwal lampu otomatis: *DIAKTIFKAN* ✅\nLampu akan menyala & padam otomatis mengikuti jadwal."
+        : "⏸️ Jadwal lampu otomatis: *DINONAKTIFKAN* ❌\nLampu tidak akan menyala/padam otomatis (kontrol manual /lampu_on tetap aktif).";
+      bot.sendMessageWithReplyKeyboard(chatId, resp, "Markdown", MAIN_KEYBOARD_JSON, true, false, false);
+    } else if (text == "/auto_pakan" || text.startsWith("/auto_pakan ") || text == "/auto_pakan_on" || text == "/auto_pakan_off") {
+      if (text == "/auto_pakan_on" || text == "/auto_pakan on") {
+        autoFeedEnabled = true;
+      } else if (text == "/auto_pakan_off" || text == "/auto_pakan off") {
+        autoFeedEnabled = false;
+      } else {
+        autoFeedEnabled = !autoFeedEnabled;
+      }
+      pref.putBool("auto_feed", autoFeedEnabled);
+      String resp = autoFeedEnabled
+        ? "⏰ Jadwal pakan otomatis: *DIAKTIFKAN* ✅\nIkan akan diberi pakan otomatis mengikuti jam jadwal."
+        : "⏸️ Jadwal pakan otomatis: *DINONAKTIFKAN* ❌\nPakan terjadwal dijeda (Anda tetap bisa memberi makan manual via /pakan).";
+      bot.sendMessageWithReplyKeyboard(chatId, resp, "Markdown", MAIN_KEYBOARD_JSON, true, false, false);
     } else if (text.startsWith("/set_lampu")) {
       startLampScheduleWizard(chatId);
     } else if (text.startsWith("/set_pakan")) {

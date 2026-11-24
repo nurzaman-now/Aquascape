@@ -32,8 +32,24 @@ void handleSerialCommands() {
     } else if (cmd.equalsIgnoreCase("lampu off")) {
       turnLampOffManual();
       Serial.println("[Console] Lampu dimatikan.");
+    } else if (cmd.equalsIgnoreCase("auto_lamp on")) {
+      autoLampEnabled = true;
+      pref.putBool("auto_lamp", true);
+      Serial.println("[Console] Jadwal lampu otomatis diaktifkan.");
+    } else if (cmd.equalsIgnoreCase("auto_lamp off")) {
+      autoLampEnabled = false;
+      pref.putBool("auto_lamp", false);
+      Serial.println("[Console] Jadwal lampu otomatis dinonaktifkan.");
+    } else if (cmd.equalsIgnoreCase("auto_feed on")) {
+      autoFeedEnabled = true;
+      pref.putBool("auto_feed", true);
+      Serial.println("[Console] Jadwal pakan otomatis diaktifkan.");
+    } else if (cmd.equalsIgnoreCase("auto_feed off")) {
+      autoFeedEnabled = false;
+      pref.putBool("auto_feed", false);
+      Serial.println("[Console] Jadwal pakan otomatis dinonaktifkan.");
     } else if (cmd.equalsIgnoreCase("help")) {
-      Serial.println("Daftar perintah: 'pakan', 'reset_pakan', 'buih [0-100]', 'lampu on', 'lampu off'");
+      Serial.println("Daftar perintah: 'pakan', 'reset_pakan', 'buih [0-100]', 'lampu on', 'lampu off', 'auto_lamp [on/off]', 'auto_feed [on/off]'");
     } else {
       Serial.println("Perintah tidak dikenal. Ketik 'help' untuk daftar perintah.");
     }
@@ -63,6 +79,8 @@ void setup() {
   setFeedPortion(feedPortionMode);
   currentLampMode    = pref.getInt("lamp_mode", 1);
   bubbleLevel        = pref.getInt("buih_lvl", 100);
+  autoLampEnabled    = pref.getBool("auto_lamp", true);
+  autoFeedEnabled    = pref.getBool("auto_feed", true);
   lampState          = false;
   lastScheduledState = false;
 
@@ -164,7 +182,7 @@ void loop() {
   }
 
   // Kontrol Lampu Otomatis Sesuai Jadwal
-  bool scheduledOn = shouldLampBeOn(currentMinute);
+  bool scheduledOn = autoLampEnabled ? shouldLampBeOn(currentMinute) : false;
 
   if (scheduledOn && !lastScheduledState) {
     lastScheduledState = true;
@@ -185,7 +203,7 @@ void loop() {
   }
 
   // Pemberian Pakan Ikan Otomatis Sesuai Jadwal
-  bool isFeedTime = isCurrentTimeFeedSchedule(timeinfo.tm_hour, timeinfo.tm_min);
+  bool isFeedTime = autoFeedEnabled && isCurrentTimeFeedSchedule(timeinfo.tm_hour, timeinfo.tm_min);
 
   if (isFeedTime && lastFedMinute != timeinfo.tm_min) {
     lastFedMinute = timeinfo.tm_min;

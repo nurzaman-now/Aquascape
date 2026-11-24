@@ -38,6 +38,10 @@ const int daylightOffset_sec = 0;
 #define SERVO_FREQ 50
 #define SERVO_RES  14
 
+// --- SAKLAR OTOMASI JADWAL (SWITCH AUTO SCHEDULE) ---
+bool autoLampEnabled = true;
+bool autoFeedEnabled = true;
+
 // --- INSTANSIASI OBJEK GLOBAL ---
 WiFiClientSecure secured_client;
 UniversalTelegramBot bot(BOT_TOKEN, secured_client);
