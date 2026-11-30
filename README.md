@@ -150,6 +150,8 @@ lampu_off - Matikan lampu akuarium
 warna - Pilih mode warna lampu
 set_lampu - Atur jadwal nyala lampu
 set_pakan - Atur jadwal makan ikan
+auto_lamp - Toggle jadwal lampu otomatis
+auto_pakan - Toggle jadwal pakan otomatis
 reset_pakan - Reset hitungan pakan hari ini
 batal - Batalkan perintah aktif
 help - Buka menu bantuan
